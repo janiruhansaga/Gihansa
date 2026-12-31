@@ -1,0 +1,56 @@
+{
+  "title": "A Dream Called Gihansa",
+  "duration": 266.36,
+  "movements": [
+    {
+      "id": "movement-1",
+      "roman": "I",
+      "title": "First Light & Music Box",
+      "start": 0.0,
+      "end": 55.66,
+      "key": "D Major \u00b7 68 BPM",
+      "instruments": "Delicate Piano, Vintage Music Box, Celesta, Soft Ambient Pad",
+      "caption": "Like the quiet second you first realize someone has gently changed your entire world."
+    },
+    {
+      "id": "movement-2",
+      "roman": "II",
+      "title": "Whispering Guitar",
+      "start": 55.66,
+      "end": 108.63,
+      "key": "D Major \u00b7 72 BPM",
+      "instruments": "Acoustic Nylon Guitar Fingerpicking, Piano, Solo Cello",
+      "caption": "Warm afternoon light, unhurried conversations, and the soft laughter that stays with you."
+    },
+    {
+      "id": "movement-3",
+      "roman": "III",
+      "title": "Butterflies & Memories",
+      "start": 108.63,
+      "end": 161.43,
+      "key": "D Major \u2192 B7 Lift \u00b7 73 BPM",
+      "instruments": "Orchestral Strings, Solo Violin, Harp Ripples, Delicate Shimmer",
+      "caption": "Sweet nostalgia, fluttering butterflies, and every unspoken moment you wish could last forever."
+    },
+    {
+      "id": "movement-4",
+      "roman": "IV",
+      "title": "A Dream Called Gihansa",
+      "start": 161.43,
+      "end": 212.7,
+      "key": "E Major \u00b7 75 BPM",
+      "instruments": "Full Cinematic Orchestra, Octave Piano, Sweeping Strings, Harp & Celesta",
+      "caption": "A breathtaking swell of pure admiration \u2014 a love story told entirely without words."
+    },
+    {
+      "id": "movement-5",
+      "roman": "V",
+      "title": "Tender Piano Outro",
+      "start": 212.7,
+      "end": 266.36,
+      "key": "D Major \u00b7 Ritardando",
+      "instruments": "Intimate Solo Piano, Whispered Music Box Echo, Harp",
+      "caption": "Peaceful starlight, lingering warmth, and a quiet promise kept close to the heart."
+    }
+  ]
+}

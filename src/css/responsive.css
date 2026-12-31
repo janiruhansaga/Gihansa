@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Responsive Design & Accessibility (Mobile-First + Reduced Motion)
+   ========================================================================== */
+
+/* Small Mobile Phones (iPhone SE, Compact Android) */
+@media (max-width: 480px) {
+  .scene {
+    padding: 4.1rem 1rem 4.1rem;
+  }
+
+  .top-chrome {
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .music-toggle {
+    padding: 0.48rem 0.8rem;
+    font-size: 0.68rem;
+  }
+
+  .btn-cinematic {
+    width: min(100%, 290px);
+    padding: 0.9rem 1.5rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+  }
+
+  .heart-scene-content {
+    margin-top: clamp(9.5rem, 26vh, 13.5rem);
+  }
+
+  .photo-frame {
+    padding: 0.5rem;
+  }
+
+  .photo-frame-gallery {
+    padding: 0.7rem 0.7rem 1.2rem;
+  }
+
+  .photo-img {
+    max-width: 88vw;
+    max-height: 46dvh;
+  }
+
+  .photo-placeholder {
+    width: 86vw;
+    padding: 1.5rem 1.1rem;
+  }
+
+  .letter-panel {
+    padding: 1.35rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .letter-panel::before {
+    inset: 7px;
+  }
+
+  .letter-text {
+    font-size: 1.26rem;
+    line-height: 1.65;
+    max-height: 48dvh;
+  }
+
+  .countdown-box {
+    gap: 0.55rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .cd-unit {
+    min-width: 42px;
+  }
+
+  .scene-nav {
+    gap: 0.45rem;
+    padding: 0.42rem 0.75rem;
+  }
+}
+
+/* Short Landscape Mobile / Small Height Viewports */
+@media (max-height: 660px) {
+  .scene {
+    padding: 3.6rem 1.25rem 3.5rem;
+    align-items: flex-start;
+  }
+
+  .heart-scene-content {
+    margin-top: 8.5rem;
+  }
+
+  .photo-img {
+    max-height: 42dvh;
+  }
+
+  .letter-text {
+    max-height: 42dvh;
+    min-height: 150px;
+  }
+
+  .intro-title {
+    margin: 1rem 0 1.4rem;
+  }
+
+  .btn-continue {
+    margin-top: 1.1rem;
+  }
+}
+
+/* Tablets & Medium Displays */
+@media (min-width: 768px) {
+  .scene {
+    padding: clamp(3.4rem, 5.5vh, 4.5rem) 2rem clamp(4.2rem, 7.5vh, 5rem);
+  }
+
+  .photo-img {
+    max-height: min(48dvh, 430px);
+  }
+
+  .letter-text {
+    max-height: min(48dvh, 370px);
+  }
+}
+
+/* Large Desktop Screens */
+@media (min-width: 1280px) {
+  .scene-inner {
+    width: min(100%, 900px);
+  }
+
+  .photo-img {
+    max-width: 680px;
+    max-height: min(50dvh, 460px);
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring,
+  .music-toggle.is-playing .music-bars span,
+  .heart-light-rays,
+  .glowing-heart-svg,
+  #scene-03.is-active .photo-img.is-loaded,
+  .type-cursor {
+    animation: none !important;
+  }
+
+  .btn-cinematic,
+  .btn-continue,
+  .photo-frame-gallery,
+  .scene-dot {
+    transition-duration: 0.01ms !important;
+  }
+}
