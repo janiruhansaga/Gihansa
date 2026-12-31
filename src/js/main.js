@@ -323,11 +323,58 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Boot Sequence
+     5. Boot Sequence (Autoplay if allowed, else Velvet Sound Curtain -> Synced Start)
      ------------------------------------------------------------------------ */
+  function showSoundCurtainAndWait() {
+    const curtain = document.getElementById('sound-curtain');
+    const dedication = document.getElementById('curtain-dedication');
+    if (dedication) dedication.textContent = `For ${CONFIG.recipientName}`;
+
+    if (!curtain) {
+      goToScene(1);
+      return;
+    }
+
+    curtain.hidden = false;
+    requestAnimationFrame(() => curtain.classList.add('is-visible'));
+
+    let dismissed = false;
+    const enterExperience = (e) => {
+      if (dismissed) return;
+      dismissed = true;
+
+      // Start music synchronously inside the tap/click gesture!
+      music.startOnFirstInteraction();
+
+      const cx = (e && e.clientX) || window.innerWidth / 2;
+      const cy = (e && e.clientY) || window.innerHeight / 2;
+      ambientEngine.burstHearts(cx, cy);
+
+      curtain.classList.remove('is-visible');
+      setTimeout(() => {
+        curtain.hidden = true;
+        goToScene(1);
+      }, 420);
+    };
+
+    curtain.addEventListener('click', enterExperience, { once: true });
+    curtain.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        enterExperience(e);
+      }
+    });
+  }
+
   hydrateContent();
   bindInteractions();
   ambientEngine.start();
-  music.tryAutoplay();
-  goToScene(1);
+
+  music.tryAutoplay().then((started) => {
+    if (started) {
+      goToScene(1);
+    } else {
+      showSoundCurtainAndWait();
+    }
+  });
 })();

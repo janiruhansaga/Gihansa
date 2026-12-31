@@ -141,7 +141,8 @@
   .glowing-heart-svg,
   #scene-03.is-active .photo-img.is-loaded,
   .type-cursor,
-  .text-shimmer {
+  .text-shimmer,
+  .curtain-heart {
     animation: none !important;
   }
 

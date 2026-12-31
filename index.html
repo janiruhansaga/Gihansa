@@ -46,6 +46,28 @@
     </button>
   </div>
 
+  <!-- Cinematic Sound Curtain (Shown only if browser blocks autoplay on load) -->
+  <div
+    class="sound-curtain"
+    id="sound-curtain"
+    role="button"
+    tabindex="0"
+    aria-label="Tap anywhere to begin with music"
+    hidden
+  >
+    <div class="sound-curtain-glow" aria-hidden="true"></div>
+    <div class="sound-curtain-inner">
+      <div class="curtain-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <p class="curtain-dedication" id="curtain-dedication">For Gihansa</p>
+      <p class="curtain-prompt">Tap anywhere to begin</p>
+      <p class="curtain-hint">Best experienced with sound</p>
+    </div>
+  </div>
+
   <!-- Main 7-Scene Cinematic Stage -->
   <main class="stage" id="experience-stage">
 
