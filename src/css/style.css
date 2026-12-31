@@ -209,6 +209,102 @@ html, body {
 }
 
 /* ==========================================================================
+   Cinematic Sound-Unlock Curtain (Shown only when browser blocks autoplay)
+   ========================================================================== */
+.sound-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-cinematic);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sound-curtain[hidden] {
+  display: none;
+}
+
+.sound-curtain.is-visible {
+  opacity: 1;
+}
+
+.sound-curtain-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 56% 46% at 50% 48%, rgba(72, 19, 41, 0.42) 0%, rgba(22, 11, 19, 0.2) 48%, rgba(8, 6, 8, 1) 100%);
+  pointer-events: none;
+}
+
+.sound-curtain-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.curtain-heart {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 185, 120, 0.36);
+  background: rgba(72, 19, 41, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rose);
+  margin-bottom: 0.4rem;
+  box-shadow: 0 0 36px rgba(232, 160, 184, 0.28);
+  animation: curtainPulse 2.6s ease-in-out infinite;
+}
+
+.curtain-heart svg {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes curtainPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(232, 160, 184, 0.24); }
+  50% { transform: scale(1.07); box-shadow: 0 0 46px rgba(232, 160, 184, 0.46); }
+}
+
+.curtain-dedication {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 5vw, 2.85rem);
+  font-weight: 400;
+  color: var(--white);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.curtain-prompt {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0.35rem 0 0;
+}
+
+.curtain-hint {
+  font-family: var(--font-romantic);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--white-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
    Scene Stage & Shared Transitions
    ========================================================================== */
 .stage {
