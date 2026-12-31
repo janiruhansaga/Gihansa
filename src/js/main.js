@@ -328,5 +328,6 @@
   hydrateContent();
   bindInteractions();
   ambientEngine.start();
+  music.tryAutoplay();
   goToScene(1);
 })();

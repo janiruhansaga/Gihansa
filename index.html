@@ -292,8 +292,8 @@
     <button type="button" class="scene-dot" data-scene="7" aria-label="Scene 7: Final Message"></button>
   </nav>
 
-  <!-- Background Instrumental Audio (Starts ONLY on User Interaction) -->
-  <audio id="bg-music" preload="metadata"></audio>
+  <!-- Background Instrumental Audio (Autoplays if allowed, otherwise unlocks on first touch/click) -->
+  <audio id="bg-music" src="public/audio/background-music.mp3" preload="auto" loop playsinline></audio>
 
   <!-- GSAP 3 CDN (Graceful CSS fallback included in animations.js if offline) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>

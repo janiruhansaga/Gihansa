@@ -15,12 +15,12 @@ window.SURPRISE_CONFIG = (() => {
     // Real New Year 2027 target date (local midnight: January 1, 2027)
     newYearTarget: '2027-01-01T00:00:00',
 
-    // Local background music (already populated with the original instrumental)
+    // Local background music
     audio: {
       src: 'public/audio/background-music.mp3',
-      maxVolume: 0.72,
-      fadeInMs: 2400,
-      fadeOutMs: 650,
+      maxVolume: 0.9,
+      fadeInMs: 1400,
+      fadeOutMs: 550,
     },
 
     // Place your two real photographs at these exact paths
