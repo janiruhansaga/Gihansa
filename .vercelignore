@@ -1,6 +1,11 @@
-# Exclude local audio generation scripts & raw MIDI score from static web deployment
-scripts/
-audio/
-.audio_build/
-README.md
-.git/
+# Exclude root-only local synthesis scripts & MIDI score (NEVER ignore public/audio/)
+/scripts/
+/audio/
+/.audio_build/
+/README.md
+/.git/
+!public/
+!public/audio/
+!public/audio/**
+!public/images/
+!public/images/**

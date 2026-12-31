@@ -1,9 +1,11 @@
 /**
  * Smooth Background Music Controller
- * - Never forces autoplay before user interaction
+ * - Attempts autoplay immediately on page load (unless paused earlier in session)
+ * - If browser autoplay policy blocks initial audio, unlocks synchronously on the
+ *   VERY FIRST tap, click, or keypress anywhere on the screen (iOS & Android safe!)
  * - Smooth volume fade-in & fade-out via requestAnimationFrame
- * - Remembers mute/play preference in sessionStorage
- * - Gracefully handles missing audio files without breaking the experience
+ * - Remembers user's manual play/pause toggle during the current session
+ * - Gracefully handles missing audio files without breaking the website
  */
 window.MusicController = (() => {
   const SESSION_KEY = 'surprise_2027_music_pref';
@@ -17,7 +19,9 @@ window.MusicController = (() => {
 
       this.available = true;
       this.isPlaying = false;
+      this.userPaused = sessionStorage.getItem(SESSION_KEY) === 'paused';
       this.fadeRaf = null;
+      this.unlockBound = null;
 
       this._init();
     }
@@ -28,23 +32,40 @@ window.MusicController = (() => {
         return;
       }
 
-      this.audio.src = this.config.src;
+      if (!this.audio.getAttribute('src') && this.config.src) {
+        this.audio.src = this.config.src;
+      }
       this.audio.loop = true;
-      this.audio.volume = 0;
+      this.audio.preload = 'auto';
 
       this.audio.addEventListener('error', () => {
-        this._markUnavailable();
+        const err = this.audio.error;
+        if (err && (err.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED || err.code === MediaError.MEDIA_ERR_NETWORK)) {
+          this._markUnavailable();
+        }
       });
 
       this.audio.addEventListener('canplay', () => {
         this.available = true;
-        if (this.toggleBtn) {
-          this.toggleBtn.classList.remove('is-unavailable');
+        if (this.toggleBtn) this.toggleBtn.classList.remove('is-unavailable');
+      });
+
+      this.audio.addEventListener('playing', () => {
+        this.isPlaying = true;
+        this._removeUnlockListeners();
+        this._syncUI();
+      });
+
+      this.audio.addEventListener('pause', () => {
+        if (!this.fadeRaf) {
+          this.isPlaying = false;
+          this._syncUI();
         }
       });
 
       if (this.toggleBtn) {
-        this.toggleBtn.addEventListener('click', () => {
+        this.toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (!this.available) return;
           if (this.isPlaying) {
             this.pause(true);
@@ -60,6 +81,7 @@ window.MusicController = (() => {
     _markUnavailable() {
       this.available = false;
       this.isPlaying = false;
+      this._removeUnlockListeners();
       if (this.toggleBtn) {
         this.toggleBtn.classList.remove('is-playing');
         this.toggleBtn.classList.add('is-unavailable');
@@ -85,9 +107,12 @@ window.MusicController = (() => {
 
       const step = (now) => {
         const progress = Math.min(1, (now - start) / dur);
-        // Smooth ease-out curve
         const eased = 1 - Math.pow(1 - progress, 3);
-        this.audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+        try {
+          this.audio.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+        } catch (_err) {
+          // Read-only volume on iOS Safari — safe to ignore
+        }
 
         if (progress < 1) {
           this.fadeRaf = requestAnimationFrame(step);
@@ -109,43 +134,103 @@ window.MusicController = (() => {
       }
     }
 
+    _attachUnlockListeners() {
+      if (this.unlockBound || this.userPaused || !this.available) return;
+      this.unlockBound = (e) => {
+        // Ignore clicks directly on the music toggle button (handled separately)
+        if (this.toggleBtn && e.target && this.toggleBtn.contains(e.target)) return;
+        if (this.userPaused || this.isPlaying) {
+          this._removeUnlockListeners();
+          return;
+        }
+        // Call play() synchronously inside the user gesture for iOS Safari / Chrome
+        this.play(false);
+      };
+
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, this.unlockBound, { capture: true, passive: true });
+      });
+    }
+
+    _removeUnlockListeners() {
+      if (!this.unlockBound) return;
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        window.removeEventListener(evt, this.unlockBound, { capture: true });
+      });
+      this.unlockBound = null;
+    }
+
     /**
-     * Triggered once when visitor clicks "OPEN YOUR SURPRISE"
-     * Respects session preference if user explicitly paused earlier.
+     * Attempts immediate autoplay on load; if the browser requires a user gesture,
+     * attaches instant first-touch/click unlock listeners automatically.
      */
-    startOnFirstInteraction() {
-      if (!this.available) return;
-      const savedPref = sessionStorage.getItem(SESSION_KEY);
-      if (savedPref === 'paused') return;
+    tryAutoplay() {
+      if (!this.available || this.userPaused) return;
+      this._attachUnlockListeners();
       this.play(false);
     }
 
-    async play(savePreference = true) {
+    /**
+     * Called synchronously on clicking "OPEN YOUR SURPRISE".
+     */
+    startOnFirstInteraction() {
+      if (!this.available || this.userPaused || this.isPlaying) return;
+      this.play(false);
+    }
+
+    play(savePreference = true) {
       if (!this.available || !this.audio) return;
       this._cancelFade();
-      this.audio.volume = 0;
 
+      if (savePreference) {
+        this.userPaused = false;
+        sessionStorage.setItem(SESSION_KEY, 'playing');
+      }
+
+      const targetVol = this.config.maxVolume || 0.9;
       try {
-        await this.audio.play();
-        this.isPlaying = true;
-        if (savePreference) sessionStorage.setItem(SESSION_KEY, 'playing');
-        this._syncUI();
-        this._fadeVolume(0, this.config.maxVolume || 0.72, this.config.fadeInMs || 2400);
+        this.audio.muted = false;
+        // Start slightly above 0 so audio is immediately heard and fades smoothly up
+        this.audio.volume = 0.08;
       } catch (_err) {
-        // Browser blocked or audio missing — remain graceful & functional
-        this.isPlaying = false;
+        // Ignore on iOS Safari
+      }
+
+      const playPromise = this.audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            this.isPlaying = true;
+            this._removeUnlockListeners();
+            this._syncUI();
+            this._fadeVolume(0.08, targetVol, this.config.fadeInMs || 1400);
+          })
+          .catch(() => {
+            // Browser blocked autoplay until first user gesture
+            this.isPlaying = false;
+            this._syncUI();
+            if (!this.userPaused) this._attachUnlockListeners();
+          });
+      } else {
+        this.isPlaying = true;
+        this._removeUnlockListeners();
         this._syncUI();
+        this._fadeVolume(0.08, targetVol, this.config.fadeInMs || 1400);
       }
     }
 
     pause(savePreference = true) {
       if (!this.available || !this.audio) return;
-      const currentVol = this.audio.volume;
+      this._removeUnlockListeners();
+      const currentVol = this.audio.volume || (this.config.maxVolume || 0.9);
       this.isPlaying = false;
-      if (savePreference) sessionStorage.setItem(SESSION_KEY, 'paused');
+      if (savePreference) {
+        this.userPaused = true;
+        sessionStorage.setItem(SESSION_KEY, 'paused');
+      }
       this._syncUI();
 
-      this._fadeVolume(currentVol, 0, this.config.fadeOutMs || 600, () => {
+      this._fadeVolume(currentVol, 0, this.config.fadeOutMs || 550, () => {
         this.audio.pause();
       });
     }
