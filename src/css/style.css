@@ -359,10 +359,38 @@ html, body {
   transform: translateX(3px);
 }
 
-/* Heart Accent Utility */
+/* Heart Accent & Cinematic Split-Text Animation Helpers */
 .heart-accent {
   color: var(--rose);
   display: inline-block;
+}
+
+.anim-word-wrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.anim-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.anim-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.text-shimmer {
+  animation: softGlowSweep 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes softGlowSweep {
+  0% {
+    text-shadow: 0 0 22px rgba(232, 160, 184, 0.22), 0 0 42px rgba(217, 185, 120, 0.14);
+  }
+  100% {
+    text-shadow: 0 0 34px rgba(232, 160, 184, 0.48), 0 0 68px rgba(217, 185, 120, 0.34);
+  }
 }
 
 /* ==========================================================================

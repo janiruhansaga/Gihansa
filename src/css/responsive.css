@@ -140,7 +140,8 @@
   .heart-light-rays,
   .glowing-heart-svg,
   #scene-03.is-active .photo-img.is-loaded,
-  .type-cursor {
+  .type-cursor,
+  .text-shimmer {
     animation: none !important;
   }
 
